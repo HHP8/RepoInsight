@@ -65,7 +65,11 @@ No live evaluation or publication is performed by ordinary tests.
 
 ## Reproduce the local synthetic corpus
 
-The development helper prepares all 20 cases without importing fixture code:
+The development helper prepares all 20 cases without importing fixture code.
+It copies only the listed regular files from the healthy and suspected-secret
+seeds, preserving their bytes and paths, including the healthy `.gitignore`.
+Local caches and other unlisted files stay out of the generated cases. Missing
+or unsafe required seed paths stop preparation before any case is written.
 
 ```console
 python -m tools.ai_evaluation prepare --directory .artifacts/ai-evaluation-new --model gpt-6-luna

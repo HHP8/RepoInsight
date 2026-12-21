@@ -1,11 +1,12 @@
 # CLI reference
 
-This reference covers RepoInsight 1.2.0. Version 1.1.0 has no `compare` command.
-New reports
-use tool 1.2.0; saved 1.0.0/1.1.0/1.2.0 reports are supported, with contracts 1.0.
-Unknown future tool versions fail safely; older strict validators need updated schemas.
-Install the [published package](../README.md#install) and use that virtual
-environment for these commands, including the Windows executable paths shown there.
+This reference covers the 1.2.1 maintenance candidate. New reports identify tool
+1.2.1. The candidate reads saved reports from 1.0.0, 1.1.0, 1.2.0 and 1.2.1 with
+contracts 1.0. Upgrade strict readers or their packaged schemas before upgrading
+producers. Unknown future versions are rejected.
+
+Use the [source checkout setup](../README.md#development-from-a-source-checkout)
+for the candidate or the [published installation](../README.md#install) for 1.2.0.
 
 ## `repoinsight analyze SOURCE`
 
@@ -19,7 +20,7 @@ formats by default unless configuration overrides it).
 |---|---|
 | `--output PATH` | Output directory |
 | `--format json|html|all` | Selected report formats |
-| `--fail-under 0..100` | CI score threshold |
+| `--fail-under 0..100` | Minimum stored overall score. Overrides `ci.fail_under`. |
 | `--config PATH` | Explicit TOML configuration |
 | `--exclude PATTERN` | Repeatable Git-style exclusion |
 | `--max-file-bytes N` | Per-file read limit |
@@ -28,6 +29,12 @@ formats by default unless configuration overrides it).
 | `--timeout SECONDS` | Overall analysis deadline |
 | `--enable-rule ID` | Repeatable rule enable override |
 | `--disable-rule ID` | Repeatable rule disable override |
+
+On an otherwise successful scan, a stored overall score below the parsed
+floating-point floor returns 10 after writing the selected reports. The floor is
+used directly and equality passes. A numeric partial score uses the same check.
+An unavailable score does not trigger exit 10. See [scoring](scoring.md) for how
+RepoInsight rounds the score and assigns the rating.
 
 Examples:
 
@@ -139,7 +146,7 @@ repoinsight compare before.json after.json --format json --output comparison.jso
 | Code | Meaning |
 |---:|---|
 | 0 | Success |
-| 10 | Score below `--fail-under` |
+| 10 | Stored overall score below the effective floor |
 | 20 | Invalid usage or configuration |
 | 21 | Acquisition failure |
 | 22 | Analysis failure |

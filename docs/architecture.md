@@ -53,11 +53,10 @@ remains compatible. `comparison.py` compares immutable saved models without
 acquisition, analyzer execution or AI transport, using exact multiset keys.
 `comparison_models.py` and its packaged schema own independent contract 1.0.
 The comparison renderer rejects input aliases and reuses atomic writing.
-Static/AI and comparison contracts, rules and scoring remain unchanged. Package
-and runtime versions are 1.2.0. Static ToolMetadata and
-comparison InputSummary accept tool 1.0.0, 1.1.0 and 1.2.0; both checked schemas
-are regenerated from their own model generators. Unknown future versions fail.
-AI payload/sidecar behavior is unchanged; the shared loader supplies the expanded
-saved-report compatibility to offline enrichment. Older strict validators require
-updated schemas for the new tool metadata.
+Static, AI and comparison contracts are versioned separately from the package.
+In the 1.2.1 candidate, static `ToolMetadata` and comparison `InputSummary` accept
+tool 1.0.0, 1.1.0, 1.2.0 and 1.2.1. Both checked schemas are regenerated from their
+own models. The static HTML template reads producer and contract versions from
+its validated report. The shared loader provides the same producer compatibility
+to offline enrichment. Strict validators need updated schemas for 1.2.1 metadata.
 See [comparison](comparison.md) for matching and unknown version evidence.

@@ -5,6 +5,9 @@
 command. See the
 [comparison guide](docs/comparison.md) and [before/after examples](docs/examples/report-comparison.md).
 
+This checkout is developing the **1.2.1 maintenance candidate**. See the
+[draft release notes](docs/release-notes-1.2.1.md) for the changes and reader upgrade order.
+
 RepoInsight is a cross-platform Python CLI that produces deterministic repository-health reports without importing or executing repository code. It analyzes local directories and public GitHub repositories with bounded file discovery, Python AST inspection, sanitized Git metadata, transparent scoring, a versioned JSON contract, and a standalone offline HTML report.
 
 ![Illustrative RepoInsight standalone report preview](docs/assets/report-preview.svg)
@@ -119,10 +122,10 @@ Version 1 does not defend against a concurrent privileged local attacker, a comp
 Use an editable installation with the development dependency group. Upgrade pip
 first so it supports `--group dev` (pip 25.1 or newer). On Windows PowerShell:
 
-This source checkout identifies new reports as tool 1.2.0 and accepts saved
-1.0.0, 1.1.0 and 1.2.0 reports. Static schema/scoring and comparison contracts
-remain 1.0. Older strict validators may reject the new tool metadata and need
-updated packaged schemas; unknown future tool versions remain unsupported.
+This source checkout identifies new reports as tool 1.2.1 and accepts saved
+1.0.0, 1.1.0, 1.2.0 and 1.2.1 reports. Static schema, scoring and comparison
+contracts remain 1.0. Upgrade strict readers or their packaged schemas before
+upgrading producers. Unknown future tool versions remain unsupported.
 
 ```console
 python -m venv .venv
@@ -181,7 +184,6 @@ Source, identities, paths and repository prose are omitted from the request;
 selected static evidence can still be sensitive. Keep credentials out of commands,
 source, settings and reports; authentication sends the key only to the provider
 over verified HTTPS. See [privacy boundaries](docs/security.md#experimental-ai-enrichment).
-Package/tool version 1.2.0 is independent of schema and score-contract versions 1.0.
 
 ## License
 
