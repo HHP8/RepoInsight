@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "repoinsight"
-version = "1.2.0"
+version = "1.2.1"
 description = "Safe, deterministic static insight for Python repositories"
 readme = "README.md"
 license = { file = "LICENSE" }

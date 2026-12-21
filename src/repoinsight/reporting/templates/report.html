@@ -11,10 +11,11 @@
   <a class="skip-link" href="#report-content">Skip to report content</a>
   <header class="hero" id="summary">
     <div class="hero-copy">
-      <p class="eyebrow">RepoInsight 1.0 static analysis</p>
+      <p class="eyebrow">RepoInsight {{ report.tool.version }}</p>
       <h1>Repository health report</h1>
       <p class="source">{{ report.source.identity }}</p>
       <p class="hero-note">Static, read-only evidence. No repository code was executed.</p>
+      <p class="hero-note report-contracts"><span>Report schema {{ report.schema_version }}</span><span>Score contract {{ report.score_contract_version }}</span></p>
     </div>
     <div class="overall" aria-label="Overall repository score">
       <span class="overall-label">Overall score</span>

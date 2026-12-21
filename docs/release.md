@@ -9,6 +9,17 @@ Saved older reports remain readable; older strict validators may reject new tool
 metadata until updated. Unknown future versions are unsupported. Do not globally
 replace historical version literals or alter the experimental AI contracts.
 
+## 1.2.1 maintenance candidate
+
+See the [draft release notes](release-notes-1.2.1.md). Verify the two regenerated
+producer allowlists and all 16 ordered version pairs, including offline preview
+and old-report HTML labels. Reproduce the tutorial and compare its results with
+the published 1.2.0 example. Run quality and branch-coverage checks, two snapshot
+builds, Twine metadata checks and separate offline wheel and sdist installs.
+Record the candidate revision, platform results, archive hashes and remaining
+release requirements before approval. Confirm the supported security-fix line
+with the maintainer before updating `SECURITY.md` or making support claims.
+
 ## 1.2.0 validation and publication
 
 Version 1.2.0 adds saved-report comparison, absent from 1.1.0. Implementation
