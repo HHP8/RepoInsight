@@ -23,5 +23,8 @@ comparison or rollback. See the [comparison guide](comparison.md).
 The candidate is available through the [source checkout setup](../README.md#development-from-a-source-checkout).
 The [published installation instructions](../README.md#install) cover 1.2.0.
 The enforced local benchmark analyzed 100,000 lines in 9.459 seconds on Windows
-with CPython 3.12.14, meeting the under-30-second target. Hosted CI and publication
-are pending. See the [release checklist](release.md).
+with CPython 3.12.14, meeting the under-30-second target. The implementation
+revision (`e04c1fa`) passed quality checks and all 12 OS/Python test jobs in both
+[push CI](https://github.com/HHP8/RepoInsight/actions/runs/50911552417) and
+[pull request CI](https://github.com/HHP8/RepoInsight/actions/runs/50916390183).
+Publication is pending. See the [release checklist](release.md).
