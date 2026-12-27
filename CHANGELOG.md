@@ -2,6 +2,19 @@
 
 All notable changes to RepoInsight are documented here.
 
+## 1.2.1 (unreleased)
+
+- Document the existing score floor against the stored one-decimal overall
+  score and the rating against the raw score.
+- Prepare the 20 offline evaluation cases from explicit seed files so local
+  caches do not change the resulting evidence.
+- Show the producing RepoInsight version, report schema and score contract in
+  static HTML, including when rendering older saved reports.
+- Accept producer versions 1.0.0, 1.1.0, 1.2.0 and 1.2.1 in the static and
+  comparison readers. Update strict readers before upgrading producers.
+
+See the [draft release notes](docs/release-notes-1.2.1.md).
+
 ## 1.2.0 - 2026-10-20
 
 - Added offline `compare BEFORE.json AFTER.json` with readable terminal output,

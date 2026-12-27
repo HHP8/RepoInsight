@@ -21,13 +21,11 @@ output failures/aliases. No fail-on-regression policy, HTML or publication actio
 
 Each input is bounded to 16 MiB, independently validated against the packaged
 static schema and immutable models, then hashed from its exact original bytes.
-Supported tool versions: 1.0.0, 1.1.0 and 1.2.0; static schema/scoring contracts: 1.0.
-The comparison output contract also remains 1.0; its input-summary metadata enum
-now includes 1.2.0. Older strict static or comparison validators may reject that
-metadata and need the updated packaged schemas. This is bounded compatibility
-with the listed versions, not unlimited forward compatibility. Unknown future
-versions are rejected. Cross-version pairs retain observed numeric deltas but
-disclose a `tool` difference and qualify score interpretation.
+The 1.2.1 candidate accepts tool versions 1.0.0, 1.1.0, 1.2.0 and 1.2.1. The
+static schema, scoring and comparison contracts remain 1.0. Update strict
+static and comparison readers or their packaged schemas before generating 1.2.1
+reports. Unknown future versions are rejected. Cross-version pairs retain
+observed numeric deltas, disclose a `tool` difference and qualify score interpretation.
 Unsupported contracts, malformed JSON, duplicate metric/category IDs, non-finite
 values, invalid locations and wrong types fail without echoing raw input/prose.
 `saved_reports.load_report` is shared with enrichment; the existing

@@ -23,7 +23,7 @@ from repoinsight.schema import report_json_schema
 
 from .conftest import ReportFactory, finding
 
-SUPPORTED = ("1.0.0", "1.1.0", "1.2.0")
+SUPPORTED = ("1.0.0", "1.1.0", "1.2.0", "1.2.1")
 
 
 def _saved_version(path: Path, version: str) -> None:
@@ -65,9 +65,9 @@ def test_supported_report_pairs_preserve_evidence_and_disclose_tool_differences(
     assert before.read_bytes() == raw_before and after.read_bytes() == raw_after
 
 
-@pytest.mark.parametrize("future", ("1.3.0", "2.0.0"))
+@pytest.mark.parametrize("future", ("1.2.2", "2.0.0"))
 def test_future_tool_versions_fail_static_comparison_and_enrichment_boundaries(
-    report_factory: ReportFactory, future: str
+    report_factory: ReportFactory, future: str, tmp_path: Path
 ) -> None:
     supported = report_factory(findings=(finding(),))
     unknown = report_factory(findings=(finding(),))
@@ -83,6 +83,10 @@ def test_future_tool_versions_fail_static_comparison_and_enrichment_boundaries(
         compare_reports(supported, unknown)
     with pytest.raises(InvalidUsageError):
         prepare_request(unknown, model="gpt-6-luna")
+    output = tmp_path / "comparison.json"
+    assert main(["compare", str(supported), str(unknown), "--output", str(output)]) == 20
+    assert main(["enrich", str(unknown), "--preview", "--model", "gpt-6-luna"]) == 20
+    assert not output.exists()
     comparison = json.loads(serialize_comparison(compare_reports(supported, supported)))
     comparison["after"]["tool_version"] = future
     assert not Draft202012Validator(comparison_schema()).is_valid(comparison)
@@ -91,37 +95,57 @@ def test_future_tool_versions_fail_static_comparison_and_enrichment_boundaries(
     assert unknown.read_bytes() == raw
 
 
-def test_newly_analyzed_candidate_report_compares_and_previews_without_transport(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+def test_newly_analyzed_candidate_report_displays_the_candidate_version(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     root = tmp_path / "controlled"
     root.mkdir()
     (root / "module.py").write_text("value = 1\n", encoding="utf-8")
     output = tmp_path / "reports"
-    assert main(["analyze", str(root), "--output", str(output), "--format", "json"]) == 0
+    assert main(["version"]) == 0
+    assert capsys.readouterr().out.strip() == "RepoInsight 1.2.1 (JSON schema 1.0)"
+    assert main(["analyze", str(root), "--output", str(output), "--format", "all"]) == 0
     capsys.readouterr()
     saved = output / "repoinsight-report.json"
     raw = saved.read_bytes()
-    report, digest = load_report(saved)
-    assert report.tool.version == "1.2.0"
+    report, _ = load_report(saved)
+    assert report.tool.version == "1.2.1"
     assert report.schema_version == report.score_contract_version == "1.0"
+    html = (output / "repoinsight-report.html").read_text(encoding="utf-8")
+    assert "RepoInsight 1.2.1<" in html
     assert main(["compare", str(saved), str(saved), "--format", "json"]) == 0
     comparison = json.loads(capsys.readouterr().out)
-    assert comparison["before"]["tool_version"] == comparison["after"]["tool_version"] == "1.2.0"
+    assert comparison["before"]["tool_version"] == comparison["after"]["tool_version"] == "1.2.1"
     Draft202012Validator(comparison_schema()).validate(comparison)
+    assert saved.read_bytes() == raw
+
+
+@pytest.mark.parametrize("version", SUPPORTED)
+def test_supported_reports_preview_without_key_or_transport(
+    version: str,
+    report_factory: ReportFactory,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    saved = report_factory(findings=(finding(),))
+    _saved_version(saved, version)
+    raw = saved.read_bytes()
     original_import = builtins.__import__
 
     def no_transport(name: str, *args: Any, **kwargs: Any) -> Any:
-        if name == "httpx":
+        if name == "httpx" or name.startswith("httpx."):
             pytest.fail("Offline preview must not import the HTTP transport")
         return original_import(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", no_transport)
     assert main(["enrich", str(saved), "--preview", "--model", "gpt-6-luna"]) == 0
     captured = capsys.readouterr()
-    assert captured.out.strip() == prepare_request(saved, model="gpt-6-luna").request_json
+    prepared = prepare_request(saved, model="gpt-6-luna")
+    assert captured.out.strip() == prepared.request_json
     preview = json.loads(captured.out)
     assert preview["model"] == "gpt-6-luna" and preview["store"] is False
     assert preview["max_output_tokens"] == 1500
-    assert saved.read_bytes() == raw and digest == hashlib.sha256(raw).hexdigest()
+    assert saved.read_bytes() == raw
+    assert prepared.estimated_input_tokens <= 8000
+    assert prepared.base_report_hash == hashlib.sha256(raw).hexdigest()

@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
+
 from repoinsight.application import AnalyzeService
 from repoinsight.models import AnalysisReport, AnalysisRequest
 from repoinsight.reporting.html_report import render_html
@@ -31,6 +33,25 @@ def _hostile_report(tmp_path: Path) -> tuple[AnalysisReport, str]:
     return report.model_copy(
         update={"source": report.source.model_copy(update={"identity": payload})}
     ), payload
+
+
+@pytest.mark.parametrize("saved_version", [None, "1.2.0"])
+def test_html_summary_identifies_the_producer_and_contracts(
+    tmp_path: Path, saved_version: str | None
+) -> None:
+    report, _ = _hostile_report(tmp_path)
+    data = report.model_dump(mode="json")
+    if saved_version is not None:
+        data["tool"]["version"] = saved_version
+    parsed = AnalysisReport.model_validate(data, strict=False)
+
+    summary = render_html(parsed).split("</header>", maxsplit=1)[0]
+
+    assert f"RepoInsight {parsed.tool.version}<" in summary
+    assert f"Report schema {parsed.schema_version}<" in summary
+    assert f"Score contract {parsed.score_contract_version}<" in summary
+    if saved_version is not None and saved_version != report.tool.version:
+        assert f"RepoInsight {report.tool.version}<" not in summary
 
 
 def test_html_is_self_contained_semantic_responsive_and_printable(tmp_path: Path) -> None:

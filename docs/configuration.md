@@ -37,7 +37,7 @@ RepoInsight loads built-in defaults, then a discovered repository-root `.repoins
 | `thresholds.single_contributor_min_age_days` | `180` | Single-contributor age guard |
 | `output.format` | `all` | `json`, `html`, or `all` |
 | `output.directory` | `repoinsight-report` | Default output directory |
-| `ci.fail_under` | `0` | CI score threshold |
+| `ci.fail_under` | `0` | Minimum stored overall score, from 0 through 100 |
 
 Example:
 
@@ -52,5 +52,7 @@ disabled = ["RI-MAINT-008"]
 [ci]
 fail_under = 80
 ```
+
+`--fail-under` overrides `ci.fail_under`. RepoInsight parses the floor as a floating-point number and compares it directly with the stored one-decimal overall score. Equality passes. A null score does not trigger a threshold failure. See [scoring](scoring.md) for ratings, partial scores, and exit behavior.
 
 The configuration fingerprint covers analysis, Git, scoring, rules, thresholds, and CI settings. Output format and directory are intentionally excluded because they do not change analysis results.
