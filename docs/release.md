@@ -2,23 +2,20 @@
 
 RepoInsight uses semantic version tags shaped `v1.0.0`. The package, runtime constant, new-report tool version, changelog, docs and tag
 must agree. Schema, score-contract and analyzer identifiers are versioned
-independently. Version 1.2.0 retains static schema,
+independently. Version 1.2.1 retains static schema,
 score and comparison contracts 1.0 and analyzer metadata 1.0.0. Its regenerated
-static/comparison schemas accept tool metadata 1.0.0, 1.1.0 and 1.2.0 only.
+static/comparison schemas accept tool metadata 1.0.0, 1.1.0, 1.2.0 and 1.2.1.
 Saved older reports remain readable; older strict validators may reject new tool
 metadata until updated. Unknown future versions are unsupported. Do not globally
 replace historical version literals or alter the experimental AI contracts.
 
-## 1.2.1 maintenance candidate
+## 1.2.1 validation and publication
 
-See the [draft release notes](release-notes-1.2.1.md). Verify the two regenerated
-producer allowlists and all 16 ordered version pairs, including offline preview
-and old-report HTML labels. Reproduce the tutorial and compare its results with
-the published 1.2.0 example. Run quality and branch-coverage checks, two snapshot
-builds, Twine metadata checks and separate offline wheel and sdist installs.
-Record the candidate revision, platform results, archive hashes and remaining
-release requirements before approval. Confirm the supported security-fix line
-with the maintainer before updating `SECURITY.md` or making support claims.
+See the [release notes](release-notes-1.2.1.md). Main CI and the tag-triggered
+build passed for v1.2.1. The [GitHub Release](https://github.com/HHP8/RepoInsight/releases/tag/v1.2.1)
+and [production PyPI release](https://pypi.org/project/repoinsight/1.2.1/) contain
+matching distributions. The [publication run](https://github.com/HHP8/RepoInsight/actions/runs/52193415178)
+used Trusted Publishing.
 
 ## 1.2.0 validation and publication
 
@@ -46,7 +43,7 @@ timestamps; normalize text CRLF to LF). Record both archive hashes; byte equalit
 is additional evidence rather than a substitute for member verification.
 Check strict Twine metadata and inventories before separate non-editable wheel
 and sdist installs. Base wheel needs no HTTPX; sdist[ai] smoke uses only a mocked
-provider. Produce a controlled 1.2.0 static report, validate installed schemas,
+provider. Produce a controlled static report with the candidate, validate installed schemas,
 compare/preview offline and verify input preservation. Keep raw distributions and
 private reports out of sanitized handoffs. Publication requires bounded approval
 against the final diff; reuse completed checks only when their content matches.

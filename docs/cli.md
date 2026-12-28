@@ -1,12 +1,11 @@
 # CLI reference
 
-This reference covers the 1.2.1 maintenance candidate. New reports identify tool
-1.2.1. The candidate reads saved reports from 1.0.0, 1.1.0, 1.2.0 and 1.2.1 with
+This reference covers RepoInsight 1.2.1. New reports identify tool
+1.2.1. It reads saved reports from 1.0.0, 1.1.0, 1.2.0 and 1.2.1 with
 contracts 1.0. Upgrade strict readers or their packaged schemas before upgrading
 producers. Unknown future versions are rejected.
 
-Use the [source checkout setup](../README.md#development-from-a-source-checkout)
-for the candidate or the [published installation](../README.md#install) for 1.2.0.
+See [installation](../README.md#install) to install the published package.
 
 ## `repoinsight analyze SOURCE`
 
@@ -63,7 +62,7 @@ Print the package and public JSON Schema versions.
 ## `repoinsight enrich REPORT` (experimental)
 
 Explain an existing v1 JSON report without reading or executing current repository
-source. Introduced in 1.1.0, it is included in the published 1.2.0 package; no
+source. Introduced in 1.1.0, it is included in the published 1.2.1 package; no
 checkout or older installation is needed. Require exactly one consent mode and
 an explicit model. `MODEL_ID` is a placeholder: choose an accessible OpenAI
 Responses API model supporting Structured Outputs. Preview checks identifier

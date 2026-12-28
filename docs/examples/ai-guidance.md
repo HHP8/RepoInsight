@@ -1,6 +1,6 @@
 # AI guidance walkthrough
 
-AI guidance was introduced in 1.1.0 and is included in the published 1.2.0 package.
+AI guidance was introduced in 1.1.0 and is available in the published 1.2.1 package.
 Use the [README installation instructions](../../README.md#install) for Python
 3.11+ and a virtual environment; no source checkout or older release is needed.
 See the [feature overview](../../README.md#experimental-ai-guidance).
