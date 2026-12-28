@@ -2,7 +2,7 @@
 
 All notable changes to RepoInsight are documented here.
 
-## 1.2.1 (unreleased)
+## 1.2.1 - 2026-12-27
 
 - Document the existing score floor against the stored one-decimal overall
   score and the rating against the raw score.
@@ -13,7 +13,7 @@ All notable changes to RepoInsight are documented here.
 - Accept producer versions 1.0.0, 1.1.0, 1.2.0 and 1.2.1 in the static and
   comparison readers. Update strict readers before upgrading producers.
 
-See the [draft release notes](docs/release-notes-1.2.1.md).
+See the [release notes](docs/release-notes-1.2.1.md).
 
 ## 1.2.0 - 2026-10-20
 

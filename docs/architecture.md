@@ -54,7 +54,7 @@ acquisition, analyzer execution or AI transport, using exact multiset keys.
 `comparison_models.py` and its packaged schema own independent contract 1.0.
 The comparison renderer rejects input aliases and reuses atomic writing.
 Static, AI and comparison contracts are versioned separately from the package.
-In the 1.2.1 candidate, static `ToolMetadata` and comparison `InputSummary` accept
+In RepoInsight 1.2.1, static `ToolMetadata` and comparison `InputSummary` accept
 tool 1.0.0, 1.1.0, 1.2.0 and 1.2.1. Both checked schemas are regenerated from their
 own models. The static HTML template reads producer and contract versions from
 its validated report. The shared loader provides the same producer compatibility

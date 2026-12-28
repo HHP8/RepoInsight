@@ -21,7 +21,7 @@ output failures/aliases. No fail-on-regression policy, HTML or publication actio
 
 Each input is bounded to 16 MiB, independently validated against the packaged
 static schema and immutable models, then hashed from its exact original bytes.
-The 1.2.1 candidate accepts tool versions 1.0.0, 1.1.0, 1.2.0 and 1.2.1. The
+RepoInsight 1.2.1 accepts tool versions 1.0.0, 1.1.0, 1.2.0 and 1.2.1. The
 static schema, scoring and comparison contracts remain 1.0. Update strict
 static and comparison readers or their packaged schemas before generating 1.2.1
 reports. Unknown future versions are rejected. Cross-version pairs retain

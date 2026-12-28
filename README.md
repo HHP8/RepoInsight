@@ -1,14 +1,8 @@
 # RepoInsight
 
-**RepoInsight 1.2.0** adds offline saved-report comparison with
-`repoinsight compare before.json after.json`. Version 1.1.0 has no comparison
-command. See the
-[comparison guide](docs/comparison.md) and [before/after examples](docs/examples/report-comparison.md).
+RepoInsight is a cross-platform Python CLI that assesses repository health without running repository code. It scans local directories and public GitHub repositories, explains findings and scores, and produces versioned JSON and standalone offline HTML reports. Compare saved reports to track changes or use a score floor in CI.
 
-This checkout is developing the **1.2.1 maintenance candidate**. See the
-[draft release notes](docs/release-notes-1.2.1.md) for the changes and reader upgrade order.
-
-RepoInsight is a cross-platform Python CLI that produces deterministic repository-health reports without importing or executing repository code. It analyzes local directories and public GitHub repositories with bounded file discovery, Python AST inspection, sanitized Git metadata, transparent scoring, a versioned JSON contract, and a standalone offline HTML report.
+**Latest stable release: 1.2.1.** This release clarifies score-floor behavior, makes the offline evaluation corpus repeatable, and labels HTML reports with their original producer and contract versions. [Release notes](docs/release-notes-1.2.1.md) · [Changelog](CHANGELOG.md) · [GitHub Releases](https://github.com/HHP8/RepoInsight/releases) · [PyPI](https://pypi.org/project/repoinsight/)
 
 ![Illustrative RepoInsight standalone report preview](docs/assets/report-preview.svg)
 
@@ -42,18 +36,18 @@ activation is not needed. On macOS/Linux, `.venv/bin/python` and
 Run the examples from this environment's folder; pass your project directory to
 `analyze` rather than changing folders.
 
-To install the exact 1.2.0 release instead:
+To install the exact 1.2.1 release instead:
 
 ```console
-python -m pip install "repoinsight==1.2.0"
+python -m pip install "repoinsight==1.2.1"
 ```
 
-Alternatively, download the 1.2.0 wheel and `SHA256SUMS` from the
-[GitHub release](https://github.com/HHP8/RepoInsight/releases/tag/v1.2.0), verify
+Alternatively, download the 1.2.1 wheel and `SHA256SUMS` from the
+[GitHub release](https://github.com/HHP8/RepoInsight/releases/tag/v1.2.1), verify
 the checksum, and install the downloaded wheel in the same environment:
 
 ```console
-python -m pip install ./repoinsight-1.2.0-py3-none-any.whl
+python -m pip install ./repoinsight-1.2.1-py3-none-any.whl
 repoinsight version
 ```
 
@@ -78,11 +72,14 @@ repoinsight compare before/repoinsight-report.json after/repoinsight-report.json
 
 Comparing saved reports is offline and makes no AI request. Check completeness
 and compatibility warnings; a higher score or missing finding does not prove a
-fix. See the [improvement walkthrough](docs/examples/improve-a-repository.md).
+fix. See the [comparison guide](docs/comparison.md),
+[comparison examples](docs/examples/report-comparison.md), and
+[improvement walkthrough](docs/examples/improve-a-repository.md).
 
-Other commands:
+Analyze a public GitHub repository, use a minimum score in CI, or inspect a rule:
 
 ```console
+repoinsight analyze https://github.com/HHP8/RepoInsight --output public-report --format all
 repoinsight analyze "PATH_TO_PROJECT" --fail-under 80
 repoinsight rules
 repoinsight explain RI-SEC-001
@@ -91,7 +88,14 @@ repoinsight explain RI-SEC-001
 `analyze` makes no AI request and prints a compact terminal summary. Report files
 are `repoinsight-report.json` and `repoinsight-report.html`; the default directory
 is `repoinsight-report/`. The HTML report works offline. Analyzing a public GitHub
-URL additionally requires Git and network access; see the [CLI reference](docs/cli.md).
+URL additionally requires Git and network access. In CI, a stored score below
+the floor returns exit 10. Requested reports are still written. See the
+[CLI reference](docs/cli.md).
+
+RepoInsight 1.2.1 identifies new reports as tool 1.2.1 and accepts saved
+1.0.0, 1.1.0, 1.2.0 and 1.2.1 reports. Static schema, scoring and comparison
+contracts remain 1.0. Upgrade strict readers or their packaged schemas before
+upgrading producers. Unknown future tool versions remain unsupported.
 
 ## Safety and privacy
 
@@ -122,11 +126,6 @@ Version 1 does not defend against a concurrent privileged local attacker, a comp
 Use an editable installation with the development dependency group. Upgrade pip
 first so it supports `--group dev` (pip 25.1 or newer). On Windows PowerShell:
 
-This source checkout identifies new reports as tool 1.2.1 and accepts saved
-1.0.0, 1.1.0, 1.2.0 and 1.2.1 reports. Static schema, scoring and comparison
-contracts remain 1.0. Upgrade strict readers or their packaged schemas before
-upgrading producers. Unknown future tool versions remain unsupported.
-
 ```console
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
@@ -155,10 +154,9 @@ The standard test suite needs no network access. The 100,000-line benchmark and 
 
 ## Experimental AI guidance
 
-AI guidance was introduced in 1.1.0 and is included in 1.2.0; installing an older
-version is unnecessary. It is experimental, advisory, and may be wrong. It can
-explain a saved report and suggest up to two evidence-linked actions, without
-modifying source, running tests, or changing static scores.
+AI guidance was introduced in 1.1.0 and is available in 1.2.1. It is experimental
+and may be wrong. It can explain a saved report and suggest up to two actions
+linked to evidence. It leaves source, tests and static scores alone.
 
 **Offline preview:** the base installation is sufficient; no API key or optional
 HTTPX dependency is needed. `MODEL_ID` is a placeholder for an OpenAI Responses

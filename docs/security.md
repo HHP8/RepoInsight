@@ -32,7 +32,7 @@ GitHub acquisition still needs Git and network access). Only
 `enrich --send` transmits data; a saved key or repository TOML cannot enable it.
 `enrich --preview --model MODEL_ID` prints the complete request without a key or
 network access or the optional HTTPX dependency. AI guidance was introduced in
-1.1.0 and is included in published 1.2.0; the historical 1.0.0 package has no
+1.1.0 and is available in 1.2.1; the historical 1.0.0 package has no
 enrichment. Only live send requires the AI extra, an accessible compatible model
 and `OPENAI_API_KEY`. See the [walkthrough](examples/ai-guidance.md).
 
